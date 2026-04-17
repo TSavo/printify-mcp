@@ -20,6 +20,22 @@ export * from './services/printify-products.js';
 export * from './utils/error-handler.js';
 export * from './utils/file-utils.js';
 
+/**
+ * Stdio MCP uses stdout exclusively for JSON-RPC. Forward {@link console.log} to stderr so
+ * existing debug logging cannot corrupt the protocol stream (see StdioServerTransport below).
+ */
+{
+  const writeLog: typeof console.log = (...args) => {
+    console.error(...args);
+  };
+  // `Console` types mark `log` as read-only; reassignment is intentional here.
+  Object.defineProperty(console, "log", {
+    value: writeLog,
+    writable: true,
+    configurable: true
+  });
+}
+
 // Load environment variables from .env file
 dotenv.config();
 

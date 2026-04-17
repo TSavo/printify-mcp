@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- Route `console.log` to stderr so stdio MCP transports are not corrupted by debug output (stdout is reserved for JSON-RPC).
+- Route `console.log` to stderr so stdio MCP transports are not corrupted by debug output (stdout is reserved for JSON-RPC). Implemented in a small `stdio-redirect` module imported first from the CLI entrypoint.
 
 ## [0.1.1] - 2025-05-15
 

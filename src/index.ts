@@ -263,9 +263,10 @@ server.tool(
     printAreas: z.record(z.string(), z.object({
       position: z.string().describe("Print position (e.g., 'front', 'back')"),
       imageId: z.string().describe("Image ID from Printify uploads")
-    })).optional().describe("Print areas for the product")
+    })).optional().describe("Print areas for the product"),
+    tags: z.array(z.string()).optional().describe("Tags for the product")
   },
-  async ({ title, description, blueprintId, printProviderId, variants, printAreas }): Promise<{ content: any[], isError?: boolean }> => {
+  async ({ title, description, blueprintId, printProviderId, variants, printAreas, tags }): Promise<{ content: any[], isError?: boolean }> => {
     // Import the printify products service
     const { createProduct } = await import('./services/printify-products.js');
 
@@ -287,7 +288,8 @@ server.tool(
       blueprintId,
       printProviderId,
       variants,
-      printAreas
+      printAreas,
+      tags
     });
 
     // Return the result
@@ -314,9 +316,10 @@ server.tool(
     printAreas: z.record(z.string(), z.object({
       position: z.string().describe("Print position (e.g., 'front', 'back')"),
       imageId: z.string().describe("Image ID from Printify uploads")
-    })).optional().describe("Print areas for the product")
+    })).optional().describe("Print areas for the product"),
+    tags: z.array(z.string()).optional().describe("Tags for the product")
   },
-  async ({ productId, title, description, variants, printAreas }): Promise<{ content: any[], isError?: boolean }> => {
+  async ({ productId, title, description, variants, printAreas, tags }): Promise<{ content: any[], isError?: boolean }> => {
     // Import the printify products service
     const { updateProduct } = await import('./services/printify-products.js');
 
@@ -336,7 +339,8 @@ server.tool(
       title,
       description,
       variants,
-      printAreas
+      printAreas,
+      tags
     });
 
     // Return the result

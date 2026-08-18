@@ -213,7 +213,8 @@ export class PrintifyAPI {
         blueprint_id: parseInt(productData.blueprint_id || productData.blueprintId),
         print_provider_id: parseInt(productData.print_provider_id || productData.printProviderId),
         variants: [],
-        print_areas: []
+        print_areas: [],
+        tags: productData.tags || []
       };
 
       // Format variants

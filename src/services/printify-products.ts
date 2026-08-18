@@ -136,6 +136,7 @@ export async function createProduct(
       position: string;
       imageId: string;
     }>;
+    tags?: string[];
   }
 ) {
   try {
@@ -207,6 +208,7 @@ export async function updateProduct(
       position: string;
       imageId: string;
     }>;
+    tags?: string[];
   }
 ) {
   try {
